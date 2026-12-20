@@ -9,19 +9,19 @@ Personal portfolio website built with vanilla HTML, CSS, and JavaScript.
 ## Stack
 
 - HTML5, CSS3, Vanilla JavaScript
-- Google Fonts: Inter, Fira Code
+- Google Fonts: Inter, Newsreader
 - GoatCounter for privacy-focused analytics
 - Lightning / Nostr contact form (zap-to-message)
 
 ## Sections
 
-1. **About** — Introduction, background, and AI workflow
-2. **Projects** — Chain Duel, PubPay Live, Sats Corner, Renaissance Rodeo
-3. **Contributions** — Open-source contributions across the Bitcoin/Lightning ecosystem
-4. **Appearances** — Conference talks and interviews
-5. **Education** — Academic degrees and additional training
-6. **Skills** — Build, Bitcoin, events, AI tooling
-7. **Contact** — Lightning-powered contact form via Nostr zap
+1. **About**: Introduction, background, and AI workflow
+2. **Projects**: Chain Duel, PubPay Live, Sats Corner, Renaissance Rodeo
+3. **Contributions**: Open-source contributions across the Bitcoin/Lightning ecosystem
+4. **Appearances**: Conference talks and interviews
+5. **Education**: Academic degrees and additional training
+6. **Skills**: Build, Bitcoin, events, AI tooling
+7. **Contact**: Lightning-powered contact form via Nostr zap
 
 ## Contact
 

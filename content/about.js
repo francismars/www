@@ -1,6 +1,6 @@
 // About Me content - edit this file to update the about section
 const aboutContent = {
-  title: "About Me",
+  title: "About",
   content: `I'm <strong>Francis</strong>. I take an idea to a working product, then run it in public. Software, live events, and the work in between.<br><br>
 
 For about four years I have been bringing <strong>Chain Duel</strong> to Bitcoin conferences and speaking on those stages. The game is now online and on mobile. <strong>PubPay Live</strong> puts a zap wall on a stage, so speakers and musicians get paid while they perform.<br><br>

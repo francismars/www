@@ -4,10 +4,7 @@ const contributions = [
     name: "Zapstore",
     type: "Growth",
     description: "Growth lead for three months in 2026. Worked on funnels, website and app onboarding, FAQ, SEO articles, and a repeatable system for getting more people to discover and install the app.",
-    github: [
-      "https://github.com/zapstore/zapstore",
-      "https://github.com/zapstore/webapp"
-    ],
+    github: "https://github.com/zapstore/zapstore",
     website: "https://zapstore.dev",
     tags: ["Nostr", "Android", "Growth", "SEO", "Product"]
   },
@@ -30,7 +27,7 @@ const contributions = [
   {
     name: "Stable Channels",
     type: "Lightning Development",
-    description: "A self-custodial way to peg bitcoin to a dollar balance using Lightning channels, with automatic rebalancing based on price feeds — no stablecoin issuer, no custodian. Contributed to the core channel management and rebalancing logic.",
+    description: "A self-custodial way to peg bitcoin to a dollar balance using Lightning channels, with automatic rebalancing based on price feeds. No stablecoin issuer, no custodian. Contributed to the core channel management and rebalancing logic.",
     github: "https://github.com/toneloc/stable-channels",
     website: "https://stablechannels.com",
     tags: ["Bitcoin", "Lightning", "Rust", "BDK", "LDK", "Stablecoin"]
@@ -46,7 +43,7 @@ const contributions = [
   {
     name: "Nigiri Bitcoin",
     type: "Bitcoin Development",
-    description: "A Docker-based Bitcoin regtest environment with Bitcoin Core, Elements, and supporting services — the standard local dev setup for Liquid/Bitcoin work. Contributed to tooling and environment configuration.",
+    description: "A Docker-based Bitcoin regtest environment with Bitcoin Core, Elements, and supporting services. The standard local dev setup for Liquid and Bitcoin work. Contributed to tooling and environment configuration.",
     github: "https://github.com/vulpemventures/nigiri",
     website: "https://nigiri.vulpem.com",
     tags: ["Bitcoin", "Docker", "Liquid", "Go", "Dev Tools"]

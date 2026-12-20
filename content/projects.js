@@ -17,16 +17,16 @@ const projects = [
   },
   {
     name: "Sats Corner",
-    type: "Event Production",
-    description: "The Chain Duel stage at Bitcoin Histórico, 11–12 November 2026 in Plaza Barrios, San Salvador. I organized the speakers, programme, website, team, and championship. 18 talks, 175 games, 575,230 sats in play. Recap, programme, and the thank-you BBQ are public.",
+    type: "Organizing",
+    description: "The Chain Duel stage at Bitcoin Histórico, 11 to 12 November 2026 in Plaza Barrios, San Salvador. I organized the speakers, programme, website, team, and championship. 18 talks, 175 games, 575,230 sats in play. Recap, programme, and the thank-you BBQ are public.",
     github: "#",
     website: "https://satscorner.chainduel.net",
     tags: ["Bitcoin", "Events", "Education", "El Salvador", "Community"]
   },
   {
     name: "Renaissance Rodeo",
-    type: "Event & Website",
-    description: "A Bitcoin rodeo on Lake Ilopango, El Salvador. I work on partnerships, the public website, videos, and the 3D site model for edition 2 on 31 January 2027, the day after Plan ₿ Forum.",
+    type: "Organizing",
+    description: "A Bitcoin rodeo on Lake Ilopango, El Salvador. I organize edition 2 on 31 January 2027, the day after Plan ₿ Forum, including partnerships, the public website, videos, and the 3D site model.",
     github: "https://github.com/RenaissanceRodeo/renaissance-rodeo",
     website: "https://renaissance.rodeo",
     tags: ["Bitcoin", "Events", "El Salvador", "Web", "Community"]

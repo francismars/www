@@ -5,30 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Francis Mars - Bitcoin builder, organizer, educator</title>
   <meta name="description" content="Francis Mars builds Bitcoin tools people use in public, runs them on stages, and organizes the events around them. Chain Duel, PubPay Live, Sats Corner, Renaissance Rodeo.">
-  <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.francismars.com/">
   <meta property="og:title" content="Francis Mars - Bitcoin builder, organizer, educator">
   <meta property="og:description" content="Francis Mars builds Bitcoin tools people use in public, runs them on stages, and organizes the events around them. Chain Duel, PubPay Live, Sats Corner, Renaissance Rodeo.">
   <meta property="og:image" content="https://www.francismars.com/images/socials.png">
-  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.francismars.com/">
   <meta name="twitter:title" content="Francis Mars - Bitcoin builder, organizer, educator">
   <meta name="twitter:description" content="Francis Mars builds Bitcoin tools people use in public, runs them on stages, and organizes the events around them. Chain Duel, PubPay Live, Sats Corner, Renaissance Rodeo.">
   <meta name="twitter:image" content="https://www.francismars.com/images/socials.png">
-  <link rel="icon" type="image/jpeg" href="images/newprofile.jpg">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png?v=2">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <!-- GoatCounter Analytics - Privacy-focused, no cookies, GDPR compliant -->
   <script data-goatcounter="https://fmars.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
-<body class="index-page">
-  <div id="main-content">
-    <a id="top"></a>
-    <nav class="navbar" aria-label="Main Navigation">
+<body>
+  <a id="top"></a>
+  <nav class="navbar" aria-label="Main Navigation">
+    <div class="wrap navbar-inner">
       <a href="#top" class="navbar-profile" aria-label="Back to top">
-        <img src="images/newprofile.jpg" alt="Francis Mars" class="navbar-profile-pic" />
+        <img src="images/newprofile.jpg" alt="Francis Mars" class="navbar-profile-pic">
         <span class="navbar-profile-name">Francis Mars</span>
       </a>
       <button class="navbar-burger" aria-label="Open navigation" aria-controls="navbar-links" aria-expanded="false">
@@ -36,144 +38,148 @@
       </button>
       <div class="navbar-links" id="navbar-links">
         <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#contributions">Contributions</a>
-        <a href="#videos">Appearances</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
+        <a href="#projects">Work</a>
+        <a href="#videos">Talks</a>
         <a href="#contact">Contact</a>
       </div>
-    </nav>
-    <header>
-      <img src="images/newprofile.jpg" alt="Francis Mars" class="profile-pic" />
-      <h1 class="glow">Francis Mars</h1>
-      <div id="typed-main" style="font-size:1.2rem; margin-top:0.5em; min-height:1.5em; font-family: 'Fira Code', monospace; color:var(--muted-text);"></div>
-      <div class="socials" style="margin-top:1.5em;">
-        <a href="https://github.com/francismars" target="_blank" title="GitHub">
-          <img src="images/github.jpg" alt="GitHub logo" />
-        </a>
-        <a href="https://njump.me/npub1kzkrmkvgq4ppwj0j5pdr0vj5mgpmtcapc6sjuw3wajvg40ryrwrsu2p65n" target="_blank" title="Social">
-          <img src="images/nostr.png" alt="Social logo" />
-        </a>
-        <a href="https://x.com/btcfrancis" target="_blank" title="X (Twitter)">
-          <img src="images/x.png" alt="X logo" /> 
-        </a>
-        <a href="/CV_Francis_Mars.pdf" target="_blank" title="Download CV">
-          <img src="images/cv.svg" alt="Download CV" />
-        </a>
-      </div>
-    </header>
-  <div class="section" id="about">
-    <!-- About content will be populated by about.js -->
-  </div>
-  <div class="section" id="projects">
-    <h2>Projects</h2>
-    <div id="projects-list"></div>
-    <button id="toggle-projects" class="show-more-btn">Show more</button>
-  </div>
-  <div class="section" id="contributions">
-    <h2>Contributions</h2>
-    <div id="contributions-list"></div>
-    <button id="toggle-contributions" class="show-more-btn">Show more</button>
-  </div>
-  <div class="section" id="videos">
-    <h2>Appearances</h2>
-    <div class="video-grid" id="videos-list"></div>
-    <button id="toggle-videos" class="show-more-btn">Show more</button>
-  </div>
-  <div class="section" id="education">
-    <h2>Education</h2>
-    <div style="margin-bottom:2em;">
-      <span class="skills-label">Academic Degrees</span>
-      <ul>
-        <li>
-          <strong>B.Sc. in Information Technologies</strong><br>
-          University of Lisbon, 2022
-          <ul style="margin-top:0.5em;">
-            <li><em>Minored in </em>Statistics and Operations Research</li>
-          </ul>
-        </li>
-        <li style="margin-top:1.2em;">
-          <strong>M.Sc. in Informatics</strong><br>
-          University of Lisbon, 2024
-        </li>
-      </ul>
     </div>
+  </nav>
+
+  <header class="hero wrap">
+    <img src="images/newprofile.jpg" alt="Francis Mars" class="profile-pic">
     <div>
-      <span class="skills-label">Additional Training</span>
-      <ul>
-        <li>
-          Chaincode Labs: Bitcoin Protocol Development Seminar (2021)
-          <span class="project-links">
-            <a href="https://chaincode.gitbook.io/seminars/bitcoin-protocol-development" target="_blank" rel="noopener" title="Website">
-              <img src="images/www.png" alt="Website" class="invert-icon" style="width:22px; height:22px; margin-left:0.5em; vertical-align:middle;" />
-            </a>
-          </span>
-        </li>
-        <li>
-          Chaincode Labs: Lightning Protocol Development Seminar (2022)
-          <span class="project-links">
-            <a href="https://chaincode.gitbook.io/seminars/lightning-protocol-development" target="_blank" rel="noopener" title="Website">
-              <img src="images/www.png" alt="Website" class="invert-icon" style="width:22px; height:22px; margin-left:0.5em; vertical-align:middle;" />
-            </a>
-          </span>
-        </li>
-        <li>
-          Sovereign Engineering Cohort (2024)
-          <span class="project-links">
-            <a href="https://sovereignengineering.io/" target="_blank" rel="noopener" title="Website">
-              <img src="images/www.png" alt="Website" class="invert-icon" style="width:22px; height:22px; margin-left:0.5em; vertical-align:middle;" />
-            </a>
-          </span>
-        </li>
-      </ul>
+      <h1>Francis Mars</h1>
+      <p class="hero-role">Build · Organize · Teach</p>
+      <div class="socials">
+        <a href="https://github.com/francismars" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://njump.me/npub1kzkrmkvgq4ppwj0j5pdr0vj5mgpmtcapc6sjuw3wajvg40ryrwrsu2p65n" target="_blank" rel="noopener">Nostr</a>
+        <a href="https://x.com/btcfrancis" target="_blank" rel="noopener">X</a>
+        <a href="/CV_Francis_Mars.pdf" target="_blank" rel="noopener">CV</a>
+      </div>
     </div>
+  </header>
+
+  <div class="now wrap">
+    <a href="https://satscorner.chainduel.net" target="_blank" rel="noopener">Sats Corner recap</a>
+    <a href="https://renaissance.rodeo" target="_blank" rel="noopener">Renaissance Rodeo, 31 January 2027</a>
   </div>
-  <div class="section" id="skills">
-    <h2>Skills</h2>
-    <div class="skills-group">
-      <span class="skills-label">Build</span>
-      <span class="tag">JavaScript</span> <span class="tag">TypeScript</span> <span class="tag">Node.js</span> <span class="tag">React</span> <span class="tag">Next.js</span>
-    </div>
-    <div class="skills-group">
-      <span class="skills-label">Bitcoin</span>
-      <span class="tag">Bitcoin</span> <span class="tag">Lightning</span> <span class="tag">Nostr</span>
-    </div>
-    <div class="skills-group">
-      <span class="skills-label">Events</span>
-      <span class="tag">Event production</span> <span class="tag">Public speaking</span> <span class="tag">Education</span> <span class="tag">Organizing</span>
-    </div>
-    <div class="skills-group">
-      <span class="skills-label">AI</span>
-      <span class="tag">Cursor</span> <span class="tag">Claude</span>
-    </div>
-  </div>
-  <div class="section" id="contact">
-    <h2>Contact via Lightning</h2>
-    <form id="ln-contact-form" onsubmit="return handleNostrZap(event)">
-      <input type="text" id="contact-name" placeholder="Your name (optional)" maxlength="40" class="contact-input" />
-      <input type="email" id="contact-email" placeholder="Your email (optional)" maxlength="60" class="contact-input" />
-      <textarea id="contact-message" maxlength="200" placeholder="Your message" required></textarea>
-      <div id="char-counter" style="text-align:right; font-size:0.85rem; color:var(--muted-text); margin-top:0.3em;">0 / 200</div>
-      <button type="submit">Send & Pay 2,000 sats</button>
-    </form>
-    <div id="invoice-section" style="display:none; margin-top:2em; text-align:center;">
-      <div style="position:relative;">
-        <button id="close-invoice" style="position:absolute; top:5px; right:5px; background:var(--accent); border:none; color:#111; border-radius:4px; padding:0.3em 0.6em; cursor:pointer; font-size:12px; font-weight:600; font-family:'Inter',sans-serif;">X</button>
-        <h3>⚡ Pay with Lightning</h3>
-        <p>Scan this QR code with your Lightning wallet app:</p>
-        <div id="invoice-qr" style="display:inline-block; padding:1em; background:white; border-radius:8px; margin:1em 0;"></div>
-        <p style="font-size:0.9em; color:var(--muted-text);">If QR code doesn't work, copy the invoice below:</p>
-        <div style="position:relative;">
-          <div id="invoice-string" style="word-break:break-all; background:#222; padding:1em; border-radius:6px; font-family:monospace; font-size:0.8em; margin:1em 0; max-width:100%; overflow-x:auto;"></div>
-          <button id="copy-invoice" style="position:absolute; top:5px; right:5px; background:var(--accent); border:none; color:#111; border-radius:4px; padding:0.3em 0.6em; font-size:0.7em; cursor:pointer; font-weight:600;">Copy</button>
+
+  <main>
+    <section class="section wrap" id="about"></section>
+
+    <section class="section wrap" id="projects">
+      <h2>Work</h2>
+      <div class="card-grid" id="projects-list"></div>
+      <button id="toggle-projects" class="show-more-btn" hidden>Show more</button>
+    </section>
+
+    <section class="section wrap" id="contributions">
+      <h2>Contributions</h2>
+      <div class="card-grid" id="contributions-list"></div>
+      <button id="toggle-contributions" class="show-more-btn">Show more</button>
+    </section>
+
+    <section class="section wrap" id="videos">
+      <h2>Talks</h2>
+      <div class="video-grid" id="videos-list"></div>
+      <button id="toggle-videos" class="show-more-btn">Show more</button>
+    </section>
+
+    <section class="section wrap" id="education">
+      <h2>Education</h2>
+      <div class="quiet-block">
+        <span class="skills-label">Academic Degrees</span>
+        <ul>
+          <li>
+            <strong>B.Sc. in Information Technologies</strong><br>
+            University of Lisbon, 2022<br>
+            Minored in Statistics and Operations Research
+          </li>
+          <li>
+            <strong>M.Sc. in Informatics</strong><br>
+            University of Lisbon, 2024
+          </li>
+        </ul>
+      </div>
+      <div class="quiet-block">
+        <span class="skills-label">Additional Training</span>
+        <ul>
+          <li>
+            <a href="https://chaincode.gitbook.io/seminars/bitcoin-protocol-development" target="_blank" rel="noopener">Chaincode Labs: Bitcoin Protocol Development Seminar (2021)</a>
+          </li>
+          <li>
+            <a href="https://chaincode.gitbook.io/seminars/lightning-protocol-development" target="_blank" rel="noopener">Chaincode Labs: Lightning Protocol Development Seminar (2022)</a>
+          </li>
+          <li>
+            <a href="https://sovereignengineering.io/" target="_blank" rel="noopener">Sovereign Engineering Cohort (2024)</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section wrap" id="skills">
+      <h2>Skills</h2>
+      <div class="skills-group">
+        <span class="skills-label">Build</span>
+        <div class="tag-row">
+          <span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">React</span><span class="tag">Next.js</span>
         </div>
       </div>
+      <div class="skills-group">
+        <span class="skills-label">Bitcoin</span>
+        <div class="tag-row">
+          <span class="tag">Bitcoin</span><span class="tag">Lightning</span><span class="tag">Nostr</span>
+        </div>
+      </div>
+      <div class="skills-group">
+        <span class="skills-label">Events</span>
+        <div class="tag-row">
+          <span class="tag">Stages</span><span class="tag">Speaking</span><span class="tag">Teaching</span><span class="tag">Organizing</span>
+        </div>
+      </div>
+      <div class="skills-group">
+        <span class="skills-label">AI</span>
+        <div class="tag-row">
+          <span class="tag">Cursor</span><span class="tag">Claude</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="contact">
+      <h2>Contact</h2>
+      <p class="contact-lead">Send a Lightning message. The 2,000 sats keep the inbox serious.</p>
+      <form id="ln-contact-form" onsubmit="return handleNostrZap(event)">
+        <input type="text" id="contact-name" placeholder="Your name (optional)" maxlength="40">
+        <input type="email" id="contact-email" placeholder="Your email (optional)" maxlength="60">
+        <textarea id="contact-message" maxlength="200" placeholder="Your message" required></textarea>
+        <div id="char-counter">0 / 200</div>
+        <button type="submit">Send and pay 2,000 sats</button>
+      </form>
+      <div id="invoice-section" style="display:none;">
+        <h3>Pay with Lightning</h3>
+        <p>Scan this QR code with your Lightning wallet.</p>
+        <div id="invoice-qr"></div>
+        <p>If the QR code does not work, copy the invoice below.</p>
+        <div id="invoice-string"></div>
+        <div class="invoice-actions">
+          <button type="button" id="copy-invoice">Copy</button>
+          <button type="button" id="close-invoice">Close</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Francis Mars.</span>
+      <span class="footer-links">
+        <a href="https://github.com/francismars" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://njump.me/npub1kzkrmkvgq4ppwj0j5pdr0vj5mgpmtcapc6sjuw3wajvg40ryrwrsu2p65n" target="_blank" rel="noopener">Nostr</a>
+        <a href="https://x.com/btcfrancis" target="_blank" rel="noopener">X</a>
+      </span>
     </div>
-  </div>
-  <footer style="text-align:center; padding:2em 1em; color:var(--muted-text); font-size:1.1rem;">
-    &copy; 2026 Francis Mars.
   </footer>
+
   <script src="content/about.js"></script>
   <script src="content/projects.js"></script>
   <script src="content/videos.js"></script>

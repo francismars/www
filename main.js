@@ -4,9 +4,7 @@ function populateAboutSection() {
   if (aboutSection) {
     aboutSection.innerHTML = `
       <h2>${aboutContent.title}</h2>
-      <p class="about-justified" style="color:var(--muted-text); font-size:1.15rem; line-height:1.7;">
-        ${aboutContent.content}
-      </p>
+      <p class="about-copy">${aboutContent.content}</p>
     `;
   }
 }
@@ -97,7 +95,7 @@ async function handleLNURLContact(event) {
               copyBtn.style.background = "#22c55e";
               setTimeout(function () {
                 copyBtn.textContent = originalText;
-                copyBtn.style.background = "var(--accent)";
+                copyBtn.style.background = "";
               }, 2000);
             })
             .catch(function (err) {
@@ -287,50 +285,22 @@ document.addEventListener("DOMContentLoaded", function () {
   // Populate about section
   populateAboutSection();
 
-  // Scroll-triggered section animations
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1 }
-  );
-  document.querySelectorAll(".section").forEach((el) => observer.observe(el));
-  
-  // Typing effect for main header - starts after DOM is ready
-  const text = "Build | Organize | Teach";
-  let i = 0;
-  function typeMain() {
-    if (i <= text.length) {
-      document.getElementById("typed-main").textContent = text.slice(0, i);
-      i++;
-      setTimeout(typeMain, 60);
-    }
-  }
-  
-  // Start typing effect after a small delay to ensure smooth animation
-  setTimeout(typeMain, 100);
-
   const sections = [
-    "about",
-    "projects",
-    "contributions",
-    "videos",
-    "education",
-    "skills",
-    "contact",
+    ["about", "about"],
+    ["projects", "projects"],
+    ["contributions", "projects"],
+    ["videos", "videos"],
+    ["education", "videos"],
+    ["skills", "videos"],
+    ["contact", "contact"],
   ];
-  const navLinks = Array.from(document.querySelectorAll(".navbar a"));
+  const navLinks = Array.from(document.querySelectorAll(".navbar-links a"));
   function onScroll() {
     let scrollPos = window.scrollY + 120;
     let active = null;
-    for (const id of sections) {
+    for (const [id, navId] of sections) {
       const el = document.getElementById(id);
-      if (el && el.offsetTop <= scrollPos) active = id;
+      if (el && el.offsetTop <= scrollPos) active = navId;
     }
     navLinks.forEach((link) => {
       link.classList.toggle(
@@ -392,28 +362,29 @@ document.addEventListener("DOMContentLoaded", function () {
     container.innerHTML = "";
     const toShow = showAllProjects ? projects : projects.slice(0, 4);
     toShow.forEach((project) => {
-      const card = document.createElement("div");
+      const card = document.createElement("article");
       card.className = "project-card";
+      const titleHref = project.website !== "#" ? project.website : project.github;
       card.innerHTML = `
-        <div class="project-header">
-          <span><strong>${project.name} <span class="tag">${
-        project.type
-      }</span></strong></span>
-          <span class="project-links">
-            ${
-              project.github !== "#"
-                ? `<a href="${project.github}" target="_blank" title="GitHub"><img src="images/github.jpg" alt="GitHub" /></a>`
-                : ""
-            }
-            ${
-              project.website !== "#"
-                ? `<a href="${project.website}" target="_blank" title="Website"><img src="images/www.png" alt="Website" class="invert-icon" /></a>`
-                : ""
-            }
-          </span>
+        <span class="project-kicker">${project.type}</span>
+        <h3>${
+          titleHref && titleHref !== "#"
+            ? `<a href="${titleHref}" target="_blank" rel="noopener">${project.name}</a>`
+            : project.name
+        }</h3>
+        <p>${project.description}</p>
+        <div class="project-links">
+          ${
+            project.website !== "#"
+              ? `<a href="${project.website}" target="_blank" rel="noopener">Open site</a>`
+              : ""
+          }
+          ${
+            project.github !== "#"
+              ? `<a href="${project.github}" target="_blank" rel="noopener">GitHub</a>`
+              : ""
+          }
         </div>
-        <p style="color:var(--muted-text);">${project.description}</p>
-        ${project.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
       `;
       container.appendChild(card);
     });
@@ -421,9 +392,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const toggleBtn = document.getElementById("toggle-projects");
     if (toggleBtn) {
       if (projects.length > 4) {
+        toggleBtn.hidden = false;
         toggleBtn.style.display = "block";
         toggleBtn.textContent = showAllProjects ? "Show less" : "Show more";
       } else {
+        toggleBtn.hidden = true;
         toggleBtn.style.display = "none";
       }
     }
@@ -452,7 +425,7 @@ document.addEventListener("DOMContentLoaded", function () {
       .filter((url) => url && url !== "#")
       .map(
         (url) =>
-          `<a href="${url}" target="_blank" title="GitHub"><img src="images/github.jpg" alt="GitHub" /></a>`
+          `<a href="${url}" target="_blank" rel="noopener">GitHub</a>`
       )
       .join("");
   }
@@ -468,26 +441,29 @@ document.addEventListener("DOMContentLoaded", function () {
       ? contributions
       : contributions.slice(0, 2);
     toShow.forEach((contribution) => {
-      const card = document.createElement("div");
-      card.className = "project-card";
+      const card = document.createElement("article");
+      card.className = "project-card contribution-card";
+      const github = Array.isArray(contribution.github)
+        ? contribution.github[0]
+        : contribution.github;
+      const titleHref =
+        contribution.website !== "#" ? contribution.website : github;
       card.innerHTML = `
-        <div class="project-header">
-          <span><strong>${contribution.name} <span class="tag">${
-        contribution.type
-      }</span></strong></span>
-          <span class="project-links">
-            ${githubLinks(contribution.github)}
-            ${
-              contribution.website !== "#"
-                ? `<a href="${contribution.website}" target="_blank" title="Website"><img src="images/www.png" alt="Website" class="invert-icon" /></a>`
-                : ""
-            }
-          </span>
+        <span class="project-kicker">${contribution.type}</span>
+        <h3>${
+          titleHref && titleHref !== "#"
+            ? `<a href="${titleHref}" target="_blank" rel="noopener">${contribution.name}</a>`
+            : contribution.name
+        }</h3>
+        <p>${contribution.description}</p>
+        <div class="project-links">
+          ${
+            contribution.website !== "#"
+              ? `<a href="${contribution.website}" target="_blank" rel="noopener">Open site</a>`
+              : ""
+          }
+          ${githubLinks(contribution.github)}
         </div>
-        <p style="color:var(--muted-text);">${contribution.description}</p>
-        ${contribution.tags
-          .map((tag) => `<span class="tag">${tag}</span>`)
-          .join("")}
       `;
       container.appendChild(card);
     });
@@ -531,13 +507,38 @@ document.addEventListener("DOMContentLoaded", function () {
     container.innerHTML = "";
     const toShow = showAllVideos ? videos : videos.slice(0, 2);
     toShow.forEach((video) => {
-      const card = document.createElement("div");
+      const card = document.createElement("article");
       card.className = "video-card";
       card.innerHTML = `
-        <iframe src="https://www.youtube.com/embed/${video.embedId}" allowfullscreen title="${video.title}"></iframe>
-          <div style="margin-top:0.7em; color:var(--muted-text); font-size:1rem;">${video.description}</div>
+        <button class="video-facade" type="button" data-embed="${video.embedId}" data-title="${video.title}" aria-label="Play ${video.title}">
+          <img src="https://i.ytimg.com/vi/${video.embedId}/maxresdefault.jpg" alt="">
+          <span class="video-play" aria-hidden="true"></span>
+        </button>
+        <span class="project-kicker">${video.event}</span>
+        <h3>${video.title}</h3>
+        <p>${video.description}</p>
       `;
       container.appendChild(card);
+    });
+
+    container.querySelectorAll(".video-facade img").forEach((img) => {
+      img.addEventListener("error", function () {
+        if (this.dataset.fallback) return;
+        this.dataset.fallback = "1";
+        this.src = this.src.replace("maxresdefault.jpg", "hqdefault.jpg");
+      });
+    });
+
+    container.querySelectorAll(".video-facade").forEach((button) => {
+      button.addEventListener("click", function () {
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube-nocookie.com/embed/${this.dataset.embed}?autoplay=1&playsinline=1`;
+        iframe.title = this.dataset.title;
+        iframe.allow =
+          "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        this.replaceWith(iframe);
+      });
     });
 
     const toggleBtn = document.getElementById("toggle-videos");
@@ -575,7 +576,7 @@ document.addEventListener("DOMContentLoaded", function () {
     msgField.addEventListener("input", function () {
       const len = msgField.value.length;
       charCounter.textContent = `${len} / 200`;
-      charCounter.style.color = len >= 180 ? "#ef4444" : "var(--muted-text)";
+      charCounter.style.color = len >= 180 ? "#ef4444" : "var(--muted)";
     });
   }
 
@@ -592,7 +593,7 @@ document.addEventListener("DOMContentLoaded", function () {
           copyBtn.style.background = "#22c55e";
           setTimeout(() => {
             copyBtn.textContent = originalText;
-            copyBtn.style.background = "var(--accent)";
+            copyBtn.style.background = "";
           }, 2000);
         })
         .catch((err) => {
