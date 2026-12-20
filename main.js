@@ -302,7 +302,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll(".section").forEach((el) => observer.observe(el));
   
   // Typing effect for main header - starts after DOM is ready
-  const text = "Bitcoin | Lightning | Nostr";
+  const text = "Build | Organize | Teach";
   let i = 0;
   function typeMain() {
     if (i <= text.length) {
@@ -390,7 +390,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const container = document.getElementById("projects-list");
     if (!container) return;
     container.innerHTML = "";
-    const toShow = showAllProjects ? projects : projects.slice(0, 2);
+    const toShow = showAllProjects ? projects : projects.slice(0, 4);
     toShow.forEach((project) => {
       const card = document.createElement("div");
       card.className = "project-card";
@@ -420,7 +420,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const toggleBtn = document.getElementById("toggle-projects");
     if (toggleBtn) {
-      if (projects.length > 2) {
+      if (projects.length > 4) {
         toggleBtn.style.display = "block";
         toggleBtn.textContent = showAllProjects ? "Show less" : "Show more";
       } else {
@@ -446,6 +446,17 @@ document.addEventListener("DOMContentLoaded", function () {
     onProjectsToggleReady();
   }
 
+  function githubLinks(github) {
+    const urls = Array.isArray(github) ? github : [github];
+    return urls
+      .filter((url) => url && url !== "#")
+      .map(
+        (url) =>
+          `<a href="${url}" target="_blank" title="GitHub"><img src="images/github.jpg" alt="GitHub" /></a>`
+      )
+      .join("");
+  }
+
   let showAllContributions = false;
 
   function renderContributions() {
@@ -465,11 +476,7 @@ document.addEventListener("DOMContentLoaded", function () {
         contribution.type
       }</span></strong></span>
           <span class="project-links">
-            ${
-              contribution.github !== "#"
-                ? `<a href="${contribution.github}" target="_blank" title="GitHub"><img src="images/github.jpg" alt="GitHub" /></a>`
-                : ""
-            }
+            ${githubLinks(contribution.github)}
             ${
               contribution.website !== "#"
                 ? `<a href="${contribution.website}" target="_blank" title="Website"><img src="images/www.png" alt="Website" class="invert-icon" /></a>`

@@ -1,9 +1,19 @@
 // Video appearances data
 const videos = [
   {
+    title: "Turning Stages into Circular Economies — Bitcoin 2026",
+    embedId: "_oHEsUB0WYc",
+    description: "Open Source Stage talk on PubPay Live: a Nostr + Lightning QR that lets audiences zap speakers in real time, with numbers from Adopting Bitcoin El Salvador."
+  },
+  {
     title: "Chain Duel: Gamifying Adoption — BTC Balkans 2025",
     embedId: "J-3jpYUmMlQ",
     description: "Keynote covering Chain Duel and PubPay — how Lightning-powered games drive real adoption at conferences."
+  },
+  {
+    title: "Nostr & AI: The Intelligence Edge — BTC Prague 2026",
+    embedId: "-N3_xBjg5vs",
+    description: "Panel with Jeff Booth and Tanja Bächle on why Nostr and AI belong together — agents, identity, vibe coding, and building Chain Duel on Nostr."
   },
   {
     title: "The Future of Lightning: Scaling, Stablecoins & UX — Bitcoin 2025",

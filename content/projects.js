@@ -2,33 +2,33 @@ const projects = [
   {
     name: "Chain Duel",
     type: "Lightning Game",
-    description: "A real-time multiplayer game where every move is settled on Lightning. Players duel competitively with instant microtransactions — no sign-ups, no custodians, just sats. Running live at Bitcoin conferences worldwide for 3+ years, with hundreds of matches played on stage and on the arcade cabinet.",
+    description: "A Lightning-native competitive game, now playable online and on mobile. Chains stake sats, grow, and fight for the pot. Still the booth game and tournament at Bitcoin conferences, from Las Vegas and Prague to Helsinki, Amsterdam, and Sats Corner in San Salvador.",
     github: "https://github.com/francismars/chain-duel",
-    website: "https://chainduel.net",
-    tags: ["Bitcoin", "Lightning", "Gaming", "JavaScript", "Real-time", "PixiJS"]
+    website: "https://game.chainduel.net",
+    tags: ["Bitcoin", "Lightning", "Gaming", "React", "PixiJS", "Mobile"]
   },
   {
-    name: "MarsPay",
-    type: "Lightning Backend",
-    description: "The payment engine behind Chain Duel. A modular backend that handles WebSocket game state, LNURL generation, LNbits withdrawals, and Nostr (NDK) zap support. Server owns the state; clients send inputs. Designed so any 1v1 game can plug in Lightning payments without touching the payment logic.",
-    github: "https://github.com/francismars/marspay",
-    website: "#",
-    tags: ["Bitcoin", "Lightning", "LNbits", "WebSocket", "Node.js", "TypeScript"]
-  },
-  {
-    name: "PubPay",
-    type: "Nostr App",
-    description: "A Nostr-native tool for public, shareable payment requests — no sign-ups, no fees. Powers PubPay Live, a real-time zap display for live events, and PubPay Multi Live, a multi-stage conference tool with timeline editor and auto-rotation. Battle-tested at Bitcoin 2025, BCC8333, and Adopting Bitcoin.",
+    name: "PubPay Live",
+    type: "Nostr Zap Display",
+    description: "A live zap dashboard for stages and parties. The audience scans a QR, zaps over Lightning, and the screen shows names, amounts, and a leaderboard in real time. Used for conference talks and for live music, including the Las Vegas party where musicians were zapped during their sets.",
     github: "https://github.com/francismars/PubPay",
     website: "https://pubpay.me",
-    tags: ["Bitcoin", "Lightning", "Nostr", "Node.js", "JavaScript", "React"]
+    tags: ["Bitcoin", "Lightning", "Nostr", "Live Events", "Zaps"]
   },
   {
-    name: "Homeserver Dashboard",
-    type: "Admin UI",
-    description: "A Next.js admin UI built for Pubky homeserver management during an engagement with Synonym. Features user management, a WebDAV file browser, API explorer, and Docker/Umbrel integration with Tailscale tunnel support for air-gapped or closed networks.",
-    github: "https://github.com/francismars/homeserver-dashboard",
-    website: "#",
-    tags: ["Next.js", "TypeScript", "Docker", "Tailscale", "Pubky", "Tailwind"]
+    name: "Sats Corner",
+    type: "Event Production",
+    description: "The Chain Duel stage at Bitcoin Histórico, 11–12 November 2026 in Plaza Barrios, San Salvador. I organized the speakers, programme, website, team, and championship. 18 talks, 175 games, 575,230 sats in play. Recap, programme, and the thank-you BBQ are public.",
+    github: "#",
+    website: "https://satscorner.chainduel.net",
+    tags: ["Bitcoin", "Events", "Education", "El Salvador", "Community"]
+  },
+  {
+    name: "Renaissance Rodeo",
+    type: "Event & Website",
+    description: "A Bitcoin rodeo on Lake Ilopango, El Salvador. I work on partnerships, the public website, videos, and the 3D site model for edition 2 on 31 January 2027, the day after Plan ₿ Forum.",
+    github: "https://github.com/RenaissanceRodeo/renaissance-rodeo",
+    website: "https://renaissance.rodeo",
+    tags: ["Bitcoin", "Events", "El Salvador", "Web", "Community"]
   }
-]; 
+];

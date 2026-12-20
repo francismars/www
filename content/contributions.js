@@ -1,6 +1,25 @@
 // Contributions data
 const contributions = [
   {
+    name: "Zapstore",
+    type: "Growth",
+    description: "Growth lead for three months in 2026. Worked on funnels, website and app onboarding, FAQ, SEO articles, and a repeatable system for getting more people to discover and install the app.",
+    github: [
+      "https://github.com/zapstore/zapstore",
+      "https://github.com/zapstore/webapp"
+    ],
+    website: "https://zapstore.dev",
+    tags: ["Nostr", "Android", "Growth", "SEO", "Product"]
+  },
+  {
+    name: "Homeserver Dashboard",
+    type: "Admin UI",
+    description: "A Next.js admin UI for Pubky homeserver management, built during an engagement with Synonym. User management, a WebDAV file browser, API explorer, and Docker/Umbrel integration with Tailscale tunnel support.",
+    github: "https://github.com/francismars/homeserver-dashboard",
+    website: "#",
+    tags: ["Next.js", "TypeScript", "Docker", "Tailscale", "Pubky"]
+  },
+  {
     name: "Satsigner",
     type: "Bitcoin Mobile App",
     description: "A self-custodial Bitcoin mobile signer with UTXO control, message signing, and visual chain analysis. Contributed React Native frontend work, focusing on Bitcoin-specific UX patterns and the BDK integration layer.",

@@ -1,9 +1,11 @@
 // About Me content - edit this file to update the about section
 const aboutContent = {
   title: "About Me",
-  content: `I'm <strong>Francis</strong>, a fullstack engineer who builds real-time systems at the intersection of <strong>Bitcoin, Lightning, and open-source software</strong>. I've shipped things like <strong>Chain Duel</strong> — a Lightning-powered multiplayer game running live at Bitcoin conferences worldwide — and <strong>PubPay</strong>, a Nostr-native payment tool used for live event displays, conference splits, and donation flows.<br><br>
+  content: `I'm <strong>Francis</strong>. I take an idea to a working product, then run it in public. Software, live events, and the work in between.<br><br>
 
-I travel to events and communities around the world, not just to present but to put tools in people's hands. An arcade cabinet that settles in sats, a live zap wall on a conference screen — I care about making <strong>permissionless tech feel real and tangible</strong>, not just theoretically interesting.<br><br>
+For about four years I have been bringing <strong>Chain Duel</strong> to Bitcoin conferences and speaking on those stages. The game is now online and on mobile. <strong>PubPay Live</strong> puts a zap wall on a stage, so speakers and musicians get paid while they perform.<br><br>
 
-I work with <strong>AI as a core part of my development process</strong> — using Cursor, Claude Code, ChatGPT, and Perplexity for code generation, debugging, and architectural exploration. I've rebuilt significant parts of PubPay and Chain Duel this way, treating AI as a collaborator that cuts friction and accelerates iteration on complex systems.`
+I also organize events that work. <strong>Sats Corner</strong> was a public stage I ran at Bitcoin Histórico. <strong>Renaissance Rodeo</strong> is the next one. The point is the same each time: education, entertainment, and payments that happen in front of people.<br><br>
+
+I work with <strong>Cursor and Claude</strong> every day. AI makes the work much faster. Taste is what keeps the product clean.`
 };
