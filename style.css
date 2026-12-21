@@ -266,6 +266,19 @@ img {
   gap: 1.25rem;
 }
 
+.card-grid .is-extra,
+.video-grid .is-extra {
+  display: none;
+}
+
+.card-grid.show-all .project-card.is-extra {
+  display: block;
+}
+
+.video-grid.show-all .video-card.is-extra {
+  display: grid;
+}
+
 .project-card,
 .video-card {
   padding: 1.25rem 0 0.4rem;

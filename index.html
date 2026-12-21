@@ -26,6 +26,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <noscript>
+    <style>
+      .card-grid .is-extra { display: block; }
+      .video-grid .is-extra { display: grid; }
+      .show-more-btn { display: none; }
+    </style>
+  </noscript>
   <script data-goatcounter="https://fmars.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -73,23 +80,297 @@
   </div>
 
   <main>
-    <section class="section wrap" id="about"></section>
+    <section class="section wrap" id="about">
+      <h2>About</h2>
+      <p class="about-copy">I'm <strong>Francis</strong>. I take an idea to a working product, then run it in public. Software, live events, and everything in between.<br><br>
+
+For about four years I have been bringing <strong>Chain Duel</strong> to Bitcoin conferences and speaking on those stages. The game is now online and on mobile. <strong>PubPay Live</strong> puts a zap wall on a stage, so speakers and musicians get paid while they perform.<br><br>
+
+I organize events that work. <strong>Sats Corner</strong> was a public stage I ran at Bitcoin Histórico. <strong>Renaissance Rodeo</strong> is the next one. The goal is the same each time: education, entertainment, and payments that happen in front of people.<br><br>
+
+I work with <strong>Cursor and Claude</strong> every day. AI makes it much faster. Taste is what keeps the product clean.</p>
+    </section>
 
     <section class="section wrap" id="projects">
       <h2>Work</h2>
-      <div class="card-grid" id="projects-list"></div>
+      <div class="card-grid" id="projects-list">
+      <!-- projects-list -->
+        <article class="project-card">
+          <span class="project-kicker">Lightning Game</span>
+          <div class="project-heading">
+            <h3><a href="https://game.chainduel.net" target="_blank" rel="noopener">Chain Duel</a></h3>
+            <div class="project-links"><a href="https://github.com/francismars/chain-duel" target="_blank" rel="noopener" aria-label="GitHub"><img src="images/github.svg?v=muted" alt=""></a></div>
+          </div>
+          <p>A Lightning-native game, now online and on mobile. Players stake sats and fight for the pot. Still the booth game and tournament at Bitcoin conferences.</p>
+        </article>
+        <article class="project-card">
+          <span class="project-kicker">Nostr Zap Display</span>
+          <div class="project-heading">
+            <h3><a href="https://pubpay.me" target="_blank" rel="noopener">PubPay Live</a></h3>
+            <div class="project-links"><a href="https://github.com/francismars/PubPay" target="_blank" rel="noopener" aria-label="GitHub"><img src="images/github.svg?v=muted" alt=""></a></div>
+          </div>
+          <p>A live zap dashboard for stages and parties. The audience scans a QR, zaps over Lightning, and the screen shows names, amounts, and a leaderboard.</p>
+        </article>
+        <article class="project-card">
+          <span class="project-kicker">Organizing</span>
+          <div class="project-heading">
+            <h3><a href="https://satscorner.chainduel.net" target="_blank" rel="noopener">Sats Corner</a></h3>
+            
+          </div>
+          <p>The Chain Duel stage at Bitcoin Histórico, 11 to 12 November 2026 in San Salvador. I organized speakers, programme, website, team, and championship. 18 talks, 175 games, 575,230 sats in play.</p>
+        </article>
+        <article class="project-card">
+          <span class="project-kicker">Organizing</span>
+          <div class="project-heading">
+            <h3><a href="https://renaissance.rodeo" target="_blank" rel="noopener">Renaissance Rodeo</a></h3>
+            <div class="project-links"><a href="https://github.com/RenaissanceRodeo/renaissance-rodeo" target="_blank" rel="noopener" aria-label="GitHub"><img src="images/github.svg?v=muted" alt=""></a></div>
+          </div>
+          <p>A Bitcoin rodeo on Lake Ilopango. I organize edition 2 on 31 January 2027, including partnerships, the website, videos, and the 3D site model.</p>
+        </article>
+      <!-- /projects-list -->
+      </div>
       <button id="toggle-projects" class="show-more-btn" hidden>Show more</button>
     </section>
 
     <section class="section wrap" id="contributions">
       <h2>Contributions</h2>
-      <div class="card-grid" id="contributions-list"></div>
+      <div class="card-grid" id="contributions-list">
+      <!-- contributions-list -->
+        <article class="project-card contribution-card">
+          <span class="project-kicker">Growth</span>
+          <div class="project-heading">
+            <h3><a href="https://zapstore.dev" target="_blank" rel="noopener">Zapstore</a></h3>
+            <div class="project-links"><a href="https://github.com/zapstore/zapstore" target="_blank" rel="noopener" aria-label="GitHub"><img src="images/github.svg?v=muted" alt=""></a></div>
+          </div>
+          <p>Growth lead for three months in 2026. Funnels, onboarding, FAQ, SEO, and a system for getting more people to install the app.</p>
+        </article>
+        <article class="project-card contribution-card">
+          <span class="project-kicker">Admin UI</span>
+          <div class="project-heading">
+            <h3><a href="https://github.com/francismars/homeserver-dashboard" target="_blank" rel="noopener">Homeserver Dashboard</a></h3>
+            <div class="project-links"><a href="https://github.com/francismars/homeserver-dashboard" target="_blank" rel="noopener" aria-label="GitHub"><img src="images/github.svg?v=muted" alt=""></a></div>
+          </div>
+          <p>A Next.js admin UI for Pubky homeservers, built with Synonym. Users, files, API explorer, and Docker/Umbrel with Tailscale.</p>
+        </article>
+        <article class="project-card contribution-card is-extra">
+          <span class="project-kicker">Bitcoin Mobile App</span>
+          <div class="project-heading">
+            <h3><a href="https://satsigner.com" target="_blank" rel="noopener">Satsigner</a></h3>
+            <div class="project-links"><a href="https://github.com/satsigner/satsigner" target="_blank" rel="noopener" aria-label="GitHub"><img src="images/github.svg?v=muted" alt=""></a></div>
+          </div>
+          <p>A self-custodial Bitcoin mobile signer. I worked on the React Native frontend, Bitcoin UX, and the BDK integration.</p>
+        </article>
+        <article class="project-card contribution-card is-extra">
+          <span class="project-kicker">Lightning Development</span>
+          <div class="project-heading">
+            <h3><a href="https://stablechannels.com" target="_blank" rel="noopener">Stable Channels</a></h3>
+            <div class="project-links"><a href="https://github.com/toneloc/stable-channels" target="_blank" rel="noopener" aria-label="GitHub"><img src="images/github.svg?v=muted" alt=""></a></div>
+          </div>
+          <p>Peg bitcoin to a dollar balance with Lightning channels. I contributed to channel management and rebalancing.</p>
+        </article>
+        <article class="project-card contribution-card is-extra">
+          <span class="project-kicker">Lightning Development</span>
+          <div class="project-heading">
+            <h3><a href="https://github.com/lnbits/lnurlp" target="_blank" rel="noopener">lnurlp</a></h3>
+            <div class="project-links"><a href="https://github.com/lnbits/lnurlp" target="_blank" rel="noopener" aria-label="GitHub"><img src="images/github.svg?v=muted" alt=""></a></div>
+          </div>
+          <p>An LNbits extension for LNURL-pay QR codes and Lightning addresses. I contributed fixes to payment flow and address resolution.</p>
+        </article>
+        <article class="project-card contribution-card is-extra">
+          <span class="project-kicker">Bitcoin Development</span>
+          <div class="project-heading">
+            <h3><a href="https://nigiri.vulpem.com" target="_blank" rel="noopener">Nigiri Bitcoin</a></h3>
+            <div class="project-links"><a href="https://github.com/vulpemventures/nigiri" target="_blank" rel="noopener" aria-label="GitHub"><img src="images/github.svg?v=muted" alt=""></a></div>
+          </div>
+          <p>A Docker Bitcoin and Liquid regtest environment. I contributed to tooling and environment configuration.</p>
+        </article>
+        <article class="project-card contribution-card is-extra">
+          <span class="project-kicker">Liquid Development</span>
+          <div class="project-heading">
+            <h3><a href="https://github.com/vulpemventures/go-elements" target="_blank" rel="noopener">go-elements</a></h3>
+            <div class="project-links"><a href="https://github.com/vulpemventures/go-elements" target="_blank" rel="noopener" aria-label="GitHub"><img src="images/github.svg?v=muted" alt=""></a></div>
+          </div>
+          <p>A Go library for Liquid transactions and asset issuance. I contributed during Liquid Network development.</p>
+        </article>
+        <article class="project-card contribution-card is-extra">
+          <span class="project-kicker">DeFi Development</span>
+          <div class="project-heading">
+            <h3><a href="https://github.com/tdex-network/tdex-feeder" target="_blank" rel="noopener">tdex-feeder</a></h3>
+            <div class="project-links"><a href="https://github.com/tdex-network/tdex-feeder" target="_blank" rel="noopener" aria-label="GitHub"><img src="images/github.svg?v=muted" alt=""></a></div>
+          </div>
+          <p>A price feed from exchanges to the TDex daemon on Liquid. I contributed to feed integration and reliability.</p>
+        </article>
+      <!-- /contributions-list -->
+      </div>
       <button id="toggle-contributions" class="show-more-btn">Show more</button>
     </section>
 
     <section class="section wrap" id="videos">
       <h2>Talks</h2>
-      <div class="video-grid" id="videos-list"></div>
+      <div class="video-grid" id="videos-list">
+      <!-- videos-list -->
+        <article class="video-card">
+          <button class="video-facade" type="button" data-embed="_oHEsUB0WYc" data-title="Turning Stages into Circular Economies" aria-label="Play Turning Stages into Circular Economies">
+            <img src="https://i.ytimg.com/vi/_oHEsUB0WYc/maxresdefault.jpg" alt="">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <span class="project-kicker">Bitcoin 2026</span>
+          <h3>Turning Stages into Circular Economies</h3>
+          <p>Open Source Stage talk on PubPay Live: a Nostr + Lightning QR that lets audiences zap speakers in real time, with numbers from Adopting Bitcoin El Salvador.</p>
+          <noscript><p><a href="https://www.youtube.com/watch?v=_oHEsUB0WYc">Watch on YouTube</a></p></noscript>
+        </article>
+        <article class="video-card">
+          <button class="video-facade" type="button" data-embed="J-3jpYUmMlQ" data-title="Chain Duel: Gamifying Adoption" aria-label="Play Chain Duel: Gamifying Adoption">
+            <img src="https://i.ytimg.com/vi/J-3jpYUmMlQ/maxresdefault.jpg" alt="">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <span class="project-kicker">BTC Balkans 2025</span>
+          <h3>Chain Duel: Gamifying Adoption</h3>
+          <p>Keynote covering Chain Duel and PubPay, and how Lightning-powered games drive real adoption at conferences.</p>
+          <noscript><p><a href="https://www.youtube.com/watch?v=J-3jpYUmMlQ">Watch on YouTube</a></p></noscript>
+        </article>
+        <article class="video-card is-extra">
+          <button class="video-facade" type="button" data-embed="-N3_xBjg5vs" data-title="Nostr and AI: The Intelligence Edge" aria-label="Play Nostr and AI: The Intelligence Edge">
+            <img src="https://i.ytimg.com/vi/-N3_xBjg5vs/maxresdefault.jpg" alt="">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <span class="project-kicker">BTC Prague 2026</span>
+          <h3>Nostr and AI: The Intelligence Edge</h3>
+          <p>Panel with Jeff Booth and Tanja Bächle on why Nostr and AI belong together: agents, identity, vibe coding, and building Chain Duel on Nostr.</p>
+          <noscript><p><a href="https://www.youtube.com/watch?v=-N3_xBjg5vs">Watch on YouTube</a></p></noscript>
+        </article>
+        <article class="video-card is-extra">
+          <button class="video-facade" type="button" data-embed="MEmbtOxgWt4" data-title="The Future of Lightning: Scaling, Stablecoins and UX" aria-label="Play The Future of Lightning: Scaling, Stablecoins and UX">
+            <img src="https://i.ytimg.com/vi/MEmbtOxgWt4/maxresdefault.jpg" alt="">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <span class="project-kicker">Bitcoin 2025</span>
+          <h3>The Future of Lightning: Scaling, Stablecoins and UX</h3>
+          <p>Panel with Roy Sheinfeld (Breez) and Antoine Riard on where Lightning is headed: UX friction, stablecoin channels, and scaling tradeoffs.</p>
+          <noscript><p><a href="https://www.youtube.com/watch?v=MEmbtOxgWt4">Watch on YouTube</a></p></noscript>
+        </article>
+        <article class="video-card is-extra">
+          <button class="video-facade" type="button" data-embed="hjCqhpxNiG4" data-title="Fun in Lightning: Building Attractive, Interactive Apps" aria-label="Play Fun in Lightning: Building Attractive, Interactive Apps">
+            <img src="https://i.ytimg.com/vi/hjCqhpxNiG4/maxresdefault.jpg" alt="">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <span class="project-kicker">Satsconf 2025</span>
+          <h3>Fun in Lightning: Building Attractive, Interactive Apps</h3>
+          <p>Panel with Lorenzo Maturano, Conor Okus, and Super Testnet on making Lightning applications people actually want to use.</p>
+          <noscript><p><a href="https://www.youtube.com/watch?v=hjCqhpxNiG4">Watch on YouTube</a></p></noscript>
+        </article>
+        <article class="video-card is-extra">
+          <button class="video-facade" type="button" data-embed="wm8BLN2ROAs" data-title="Chain Duel: Gamifying Adoption" aria-label="Play Chain Duel: Gamifying Adoption">
+            <img src="https://i.ytimg.com/vi/wm8BLN2ROAs/maxresdefault.jpg" alt="">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <span class="project-kicker">Plan ₿ Forum 2024</span>
+          <h3>Chain Duel: Gamifying Adoption</h3>
+          <p>Deep dive into Chain Duel's architecture and the thesis behind using games as an adoption vector for Lightning.</p>
+          <noscript><p><a href="https://www.youtube.com/watch?v=wm8BLN2ROAs">Watch on YouTube</a></p></noscript>
+        </article>
+        <article class="video-card is-extra">
+          <button class="video-facade" type="button" data-embed="vVb0KkWDK1E" data-title="Road to BOLT12" aria-label="Play Road to BOLT12">
+            <img src="https://i.ytimg.com/vi/vVb0KkWDK1E/maxresdefault.jpg" alt="">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <span class="project-kicker">Bitcoin Amsterdam 2024</span>
+          <h3>Road to BOLT12</h3>
+          <p>Keynote on BOLT12: what it fixes, what's still missing, and why it matters for real-world Lightning UX.</p>
+          <noscript><p><a href="https://www.youtube.com/watch?v=vVb0KkWDK1E">Watch on YouTube</a></p></noscript>
+        </article>
+        <article class="video-card is-extra">
+          <button class="video-facade" type="button" data-embed="xd1J24N3mhk" data-title="The Future of Bitcoin Gaming" aria-label="Play The Future of Bitcoin Gaming">
+            <img src="https://i.ytimg.com/vi/xd1J24N3mhk/maxresdefault.jpg" alt="">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <span class="project-kicker">Interview</span>
+          <h3>The Future of Bitcoin Gaming</h3>
+          <p>Interview with Joe Nakamoto on building games on Lightning, the challenges of real-time microtransactions, and what comes next.</p>
+          <noscript><p><a href="https://www.youtube.com/watch?v=xd1J24N3mhk">Watch on YouTube</a></p></noscript>
+        </article>
+        <article class="video-card is-extra">
+          <button class="video-facade" type="button" data-embed="46aHKk8cLfg" data-title="Chain Duel x LNBits" aria-label="Play Chain Duel x LNBits">
+            <img src="https://i.ytimg.com/vi/46aHKk8cLfg/maxresdefault.jpg" alt="">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <span class="project-kicker">Interview with Ben Arc</span>
+          <h3>Chain Duel x LNBits</h3>
+          <p>Conversation with Ben Arc about the LNbits integration powering Chain Duel's payment backend.</p>
+          <noscript><p><a href="https://www.youtube.com/watch?v=46aHKk8cLfg">Watch on YouTube</a></p></noscript>
+        </article>
+        <article class="video-card is-extra">
+          <button class="video-facade" type="button" data-embed="dYUnj4JqsBc" data-title="Chain Duel" aria-label="Play Chain Duel">
+            <img src="https://i.ytimg.com/vi/dYUnj4JqsBc/maxresdefault.jpg" alt="">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <span class="project-kicker">Santorini Halving Party 2024</span>
+          <h3>Chain Duel</h3>
+          <p>Live keynote and arcade demo at the Bitcoin Halving celebration in Santorini.</p>
+          <noscript><p><a href="https://www.youtube.com/watch?v=dYUnj4JqsBc">Watch on YouTube</a></p></noscript>
+        </article>
+        <article class="video-card is-extra">
+          <button class="video-facade" type="button" data-embed="NAprhS2aw-U" data-title="Chain Duel" aria-label="Play Chain Duel">
+            <img src="https://i.ytimg.com/vi/NAprhS2aw-U/maxresdefault.jpg" alt="">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <span class="project-kicker">Bitcoin Atlantis 2024</span>
+          <h3>Chain Duel</h3>
+          <p>Keynote presenting Chain Duel and PubPay at one of the largest Bitcoin events of 2024.</p>
+          <noscript><p><a href="https://www.youtube.com/watch?v=NAprhS2aw-U">Watch on YouTube</a></p></noscript>
+        </article>
+        <article class="video-card is-extra">
+          <button class="video-facade" type="button" data-embed="BlZfoUXRMvk" data-title="Building Lightning Games" aria-label="Play Building Lightning Games">
+            <img src="https://i.ytimg.com/vi/BlZfoUXRMvk/maxresdefault.jpg" alt="">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <span class="project-kicker">Adopting Bitcoin 2023</span>
+          <h3>Building Lightning Games</h3>
+          <p>Technical talk on the architecture behind Chain Duel: WebSockets, Lightning state machines, and real-time UX at the Galoy Stage.</p>
+          <noscript><p><a href="https://www.youtube.com/watch?v=BlZfoUXRMvk">Watch on YouTube</a></p></noscript>
+        </article>
+        <article class="video-card is-extra">
+          <button class="video-facade" type="button" data-embed="WzzhrW-42RM" data-title="Chain Duel" aria-label="Play Chain Duel">
+            <img src="https://i.ytimg.com/vi/WzzhrW-42RM/maxresdefault.jpg" alt="">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <span class="project-kicker">Bitcoin Amsterdam 2023</span>
+          <h3>Chain Duel</h3>
+          <p>Early keynote introducing Chain Duel to the broader Bitcoin conference circuit.</p>
+          <noscript><p><a href="https://www.youtube.com/watch?v=WzzhrW-42RM">Watch on YouTube</a></p></noscript>
+        </article>
+        <article class="video-card is-extra">
+          <button class="video-facade" type="button" data-embed="pzojPZdGkco" data-title="Developing Lightning Games" aria-label="Play Developing Lightning Games">
+            <img src="https://i.ytimg.com/vi/pzojPZdGkco/maxresdefault.jpg" alt="">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <span class="project-kicker">Plan ₿ Forum 2023</span>
+          <h3>Developing Lightning Games</h3>
+          <p>Talk on the technical and design challenges of building competitive games on top of Lightning payments.</p>
+          <noscript><p><a href="https://www.youtube.com/watch?v=pzojPZdGkco">Watch on YouTube</a></p></noscript>
+        </article>
+        <article class="video-card is-extra">
+          <button class="video-facade" type="button" data-embed="npwQV-AXEGE" data-title="Bitcoin in Portugal" aria-label="Play Bitcoin in Portugal">
+            <img src="https://i.ytimg.com/vi/npwQV-AXEGE/maxresdefault.jpg" alt="">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <span class="project-kicker">Ordermoon Podcast</span>
+          <h3>Bitcoin in Portugal</h3>
+          <p>Discussion on Bitcoin merchant adoption and community building beyond the well-known hubs of Madeira and Lisbon.</p>
+          <noscript><p><a href="https://www.youtube.com/watch?v=npwQV-AXEGE">Watch on YouTube</a></p></noscript>
+        </article>
+        <article class="video-card is-extra">
+          <button class="video-facade" type="button" data-embed="FelWKV6wVJU" data-title="Living on Bitcoin in a Small Town" aria-label="Play Living on Bitcoin in a Small Town">
+            <img src="https://i.ytimg.com/vi/FelWKV6wVJU/maxresdefault.jpg" alt="">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <span class="project-kicker">Joe Nakamoto</span>
+          <h3>Living on Bitcoin in a Small Town</h3>
+          <p>Documentary-style report on the work of bringing Bitcoin payments to everyday life in a small Portuguese town.</p>
+          <noscript><p><a href="https://www.youtube.com/watch?v=FelWKV6wVJU">Watch on YouTube</a></p></noscript>
+        </article>
+      <!-- /videos-list -->
+      </div>
       <button id="toggle-videos" class="show-more-btn">Show more</button>
     </section>
 

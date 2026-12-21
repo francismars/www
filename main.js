@@ -1,7 +1,7 @@
 // Function to populate the about section
 function populateAboutSection() {
   const aboutSection = document.getElementById('about');
-  if (aboutSection) {
+  if (aboutSection && !aboutSection.querySelector(".about-copy") && typeof aboutContent !== "undefined") {
     aboutSection.innerHTML = `
       <h2>${aboutContent.title}</h2>
       <p class="about-copy">${aboutContent.content}</p>
@@ -356,16 +356,14 @@ document.addEventListener("DOMContentLoaded", function () {
   let showAllProjects = false;
 
   function renderProjects() {
-    if (typeof projects === "undefined") return;
     const container = document.getElementById("projects-list");
     if (!container) return;
-    container.innerHTML = "";
-    const toShow = showAllProjects ? projects : projects.slice(0, 4);
-    toShow.forEach((project) => {
-      const card = document.createElement("article");
-      card.className = "project-card";
-      const titleHref = project.website !== "#" ? project.website : project.github;
-      card.innerHTML = `
+    if (!container.children.length && typeof projects !== "undefined") {
+      projects.forEach((project, index) => {
+        const card = document.createElement("article");
+        card.className = index >= 4 ? "project-card is-extra" : "project-card";
+        const titleHref = project.website !== "#" ? project.website : project.github;
+        card.innerHTML = `
         <span class="project-kicker">${project.type}</span>
         <div class="project-heading">
           <h3>${
@@ -377,12 +375,15 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
         <p>${project.description}</p>
       `;
-      container.appendChild(card);
-    });
+        container.appendChild(card);
+      });
+    }
 
+    container.classList.toggle("show-all", showAllProjects);
     const toggleBtn = document.getElementById("toggle-projects");
     if (toggleBtn) {
-      if (projects.length > 4) {
+      const total = container.querySelectorAll(".project-card").length;
+      if (total > 4) {
         toggleBtn.hidden = false;
         toggleBtn.style.display = "block";
         toggleBtn.textContent = showAllProjects ? "Show less" : "Show more";
@@ -429,22 +430,21 @@ document.addEventListener("DOMContentLoaded", function () {
   let showAllContributions = false;
 
   function renderContributions() {
-    if (typeof contributions === "undefined") return;
     const container = document.getElementById("contributions-list");
     if (!container) return;
-    container.innerHTML = "";
-    const toShow = showAllContributions
-      ? contributions
-      : contributions.slice(0, 2);
-    toShow.forEach((contribution) => {
-      const card = document.createElement("article");
-      card.className = "project-card contribution-card";
-      const github = Array.isArray(contribution.github)
-        ? contribution.github[0]
-        : contribution.github;
-      const titleHref =
-        contribution.website !== "#" ? contribution.website : github;
-      card.innerHTML = `
+    if (!container.children.length && typeof contributions !== "undefined") {
+      contributions.forEach((contribution, index) => {
+        const card = document.createElement("article");
+        card.className =
+          index >= 2
+            ? "project-card contribution-card is-extra"
+            : "project-card contribution-card";
+        const github = Array.isArray(contribution.github)
+          ? contribution.github[0]
+          : contribution.github;
+        const titleHref =
+          contribution.website !== "#" ? contribution.website : github;
+        card.innerHTML = `
         <span class="project-kicker">${contribution.type}</span>
         <div class="project-heading">
           <h3>${
@@ -456,12 +456,15 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
         <p>${contribution.description}</p>
       `;
-      container.appendChild(card);
-    });
+        container.appendChild(card);
+      });
+    }
 
+    container.classList.toggle("show-all", showAllContributions);
     const toggleBtn = document.getElementById("toggle-contributions");
     if (toggleBtn) {
-      if (contributions.length > 2) {
+      const total = container.querySelectorAll(".contribution-card").length;
+      if (total > 2) {
         toggleBtn.style.display = "block";
         toggleBtn.textContent = showAllContributions
           ? "Show less"
@@ -491,27 +494,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   let showAllVideos = false;
 
-  function renderVideos() {
-    if (typeof videos === "undefined") return;
-    const container = document.getElementById("videos-list");
-    if (!container) return;
-    container.innerHTML = "";
-    const toShow = showAllVideos ? videos : videos.slice(0, 2);
-    toShow.forEach((video) => {
-      const card = document.createElement("article");
-      card.className = "video-card";
-      card.innerHTML = `
-        <button class="video-facade" type="button" data-embed="${video.embedId}" data-title="${video.title}" aria-label="Play ${video.title}">
-          <img src="https://i.ytimg.com/vi/${video.embedId}/maxresdefault.jpg" alt="">
-          <span class="video-play" aria-hidden="true"></span>
-        </button>
-        <span class="project-kicker">${video.event}</span>
-        <h3>${video.title}</h3>
-        <p>${video.description}</p>
-      `;
-      container.appendChild(card);
-    });
-
+  function bindVideoCards(container) {
     container.querySelectorAll(".video-facade img").forEach((img) => {
       img.addEventListener("error", function () {
         if (this.dataset.fallback) return;
@@ -531,10 +514,39 @@ document.addEventListener("DOMContentLoaded", function () {
         this.replaceWith(iframe);
       });
     });
+  }
 
+  function renderVideos() {
+    const container = document.getElementById("videos-list");
+    if (!container) return;
+    if (!container.children.length && typeof videos !== "undefined") {
+      videos.forEach((video, index) => {
+        const card = document.createElement("article");
+        card.className = index >= 2 ? "video-card is-extra" : "video-card";
+        card.innerHTML = `
+        <button class="video-facade" type="button" data-embed="${video.embedId}" data-title="${video.title}" aria-label="Play ${video.title}">
+          <img src="https://i.ytimg.com/vi/${video.embedId}/maxresdefault.jpg" alt="">
+          <span class="video-play" aria-hidden="true"></span>
+        </button>
+        <span class="project-kicker">${video.event}</span>
+        <h3>${video.title}</h3>
+        <p>${video.description}</p>
+        <noscript><p><a href="https://www.youtube.com/watch?v=${video.embedId}">Watch on YouTube</a></p></noscript>
+      `;
+        container.appendChild(card);
+      });
+    }
+
+    if (!container.dataset.bound) {
+      bindVideoCards(container);
+      container.dataset.bound = "1";
+    }
+
+    container.classList.toggle("show-all", showAllVideos);
     const toggleBtn = document.getElementById("toggle-videos");
     if (toggleBtn) {
-      if (videos.length > 2) {
+      const total = container.querySelectorAll(".video-card").length;
+      if (total > 2) {
         toggleBtn.style.display = "block";
         toggleBtn.textContent = showAllVideos ? "Show less" : "Show more";
       } else {
