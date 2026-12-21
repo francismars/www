@@ -310,7 +310,9 @@ document.addEventListener("DOMContentLoaded", function () {
         link.getAttribute("href") === "#" + active
       );
     });
-    if (navbar && hero) {
+    if (navbar && navbar.classList.contains("menu-open")) {
+      navbar.style.setProperty("--nav-fill", "1");
+    } else if (navbar && hero) {
       const navHeight = navbar.offsetHeight;
       const pic = document.querySelector(".profile-pic");
       const socials = document.querySelector(".socials");
@@ -345,6 +347,8 @@ document.addEventListener("DOMContentLoaded", function () {
     burger.classList.remove("open");
     burger.setAttribute("aria-expanded", "false");
     document.body.style.overflow = "";
+    if (navbar) navbar.classList.remove("menu-open");
+    onScroll();
   }
 
   function openMobileMenu() {
@@ -352,6 +356,10 @@ document.addEventListener("DOMContentLoaded", function () {
     burger.classList.add("open");
     burger.setAttribute("aria-expanded", "true");
     document.body.style.overflow = "hidden";
+    if (navbar) {
+      navbar.classList.add("menu-open");
+      navbar.style.setProperty("--nav-fill", "1");
+    }
   }
 
   if (burger && links) {

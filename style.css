@@ -40,11 +40,18 @@ img {
 
 .navbar {
   --nav-fill: 0;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 20;
   background: rgba(16, 16, 16, var(--nav-fill));
   border-bottom: 1px solid rgba(42, 42, 42, var(--nav-fill));
+}
+
+.navbar.menu-open {
+  background: #101010;
+  border-bottom-color: var(--line);
 }
 
 .navbar-inner {
@@ -145,7 +152,7 @@ img {
   grid-template-columns: 168px 1fr;
   gap: 2rem;
   align-items: center;
-  padding: 4.5rem 0 2rem;
+  padding: 5rem 0 2rem;
 }
 
 .profile-pic {
@@ -744,7 +751,7 @@ footer {
   }
 
   .hero {
-    padding-top: 2.5rem;
+    padding-top: 4.5rem;
     padding-bottom: 1.35rem;
     text-align: left;
   }
