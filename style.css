@@ -39,11 +39,12 @@ img {
 }
 
 .navbar {
+  --nav-fill: 0;
   position: sticky;
   top: 0;
   z-index: 20;
-  background: #101010;
-  border-bottom: 1px solid var(--line);
+  background: rgba(16, 16, 16, var(--nav-fill));
+  border-bottom: 1px solid rgba(42, 42, 42, var(--nav-fill));
 }
 
 .navbar-inner {
@@ -60,6 +61,22 @@ img {
   gap: 0.7rem;
   color: var(--text);
   text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.navbar.is-past-hero .navbar-profile {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-profile {
+    transition: none;
+  }
 }
 
 .navbar-profile-pic {
@@ -749,10 +766,6 @@ footer {
 
   .navbar-burger {
     display: flex;
-  }
-
-  .navbar-profile-name {
-    display: none;
   }
 
   .navbar-links {

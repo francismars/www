@@ -295,6 +295,8 @@ document.addEventListener("DOMContentLoaded", function () {
     ["contact", "contact"],
   ];
   const navLinks = Array.from(document.querySelectorAll(".navbar-links a"));
+  const navbar = document.querySelector(".navbar");
+  const hero = document.querySelector(".hero");
   function onScroll() {
     let scrollPos = window.scrollY + 120;
     let active = null;
@@ -308,8 +310,31 @@ document.addEventListener("DOMContentLoaded", function () {
         link.getAttribute("href") === "#" + active
       );
     });
+    if (navbar && hero) {
+      const navHeight = navbar.offsetHeight;
+      const pic = document.querySelector(".profile-pic");
+      const socials = document.querySelector(".socials");
+      let fill = 0;
+      if (pic && socials) {
+        const picRect = pic.getBoundingClientRect();
+        const picCenter = picRect.top + picRect.height / 2;
+        const contentBottom = Math.max(
+          picRect.bottom,
+          socials.getBoundingClientRect().bottom
+        );
+        const span = contentBottom - picCenter;
+        if (contentBottom <= navHeight + 1) fill = 1;
+        else if (picCenter < navHeight && span > 0) {
+          fill = (navHeight - picCenter) / span;
+        }
+      }
+      fill = Math.min(1, Math.max(0, fill));
+      navbar.style.setProperty("--nav-fill", fill.toFixed(3));
+      navbar.classList.toggle("is-past-hero", fill >= 1);
+    }
   }
-  window.addEventListener("scroll", onScroll);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
   onScroll();
 
   const burger = document.querySelector(".navbar-burger");
