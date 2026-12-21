@@ -294,8 +294,17 @@ img {
   text-transform: uppercase;
 }
 
-.project-card h3 {
+.project-heading {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.65rem;
   margin: 0 0 0.7rem;
+}
+
+.project-card h3 {
+  margin: 0;
+  min-width: 0;
   font-size: 1.3rem;
   font-weight: 600;
 }
@@ -304,8 +313,11 @@ img {
   padding-top: 1rem;
 }
 
-.contribution-card h3 {
+.contribution-card .project-heading {
   margin-bottom: 0.45rem;
+}
+
+.contribution-card h3 {
   font-size: 1.05rem;
   font-weight: 500;
 }
@@ -314,12 +326,8 @@ img {
   font-size: 0.95rem;
 }
 
-.contribution-card .project-links {
-  margin-top: 0.7rem;
-}
-
-.contribution-card .project-links a {
-  color: var(--muted);
+.contribution-card .project-links a img {
+  height: 15px;
 }
 
 .project-card h3 a {
@@ -328,7 +336,9 @@ img {
 }
 
 .project-card h3 a:hover {
-  color: var(--accent-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 0.18em;
 }
 
 .project-card p,
@@ -340,18 +350,27 @@ img {
 
 .project-links {
   display: flex;
-  gap: 1rem;
-  margin-top: 0.9rem;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 0.85rem;
 }
 
 .project-links a {
-  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
   text-decoration: none;
-  border-bottom: 1px solid var(--line);
 }
 
-.project-links a:hover {
-  border-bottom-color: var(--accent);
+.project-links a img {
+  display: block;
+  width: auto;
+  height: 16px;
+}
+
+.project-links a:hover img {
+  filter: brightness(1.45);
 }
 
 .tag-row {
@@ -489,12 +508,13 @@ img {
 #education li a {
   color: var(--muted);
   text-decoration: none;
-  border-bottom: 1px solid var(--line);
 }
 
 #education li a:hover {
   color: var(--text);
-  border-bottom-color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 0.18em;
 }
 
 .skills-group + .skills-group {
@@ -524,8 +544,8 @@ img {
 
 .show-more-btn:hover,
 #contact button:hover {
-  border-color: var(--accent);
-  color: var(--accent-strong);
+  border-color: var(--muted);
+  color: var(--text);
 }
 
 #contact form {
@@ -551,9 +571,12 @@ img {
 }
 
 #contact input:focus,
-#contact textarea:focus {
+#contact textarea:focus,
+#contact button:focus-visible,
+#copy-invoice:focus-visible,
+#close-invoice:focus-visible {
   outline: none;
-  border-color: var(--accent);
+  border-color: var(--muted);
 }
 
 #contact button[type="submit"] {

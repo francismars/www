@@ -367,24 +367,15 @@ document.addEventListener("DOMContentLoaded", function () {
       const titleHref = project.website !== "#" ? project.website : project.github;
       card.innerHTML = `
         <span class="project-kicker">${project.type}</span>
-        <h3>${
-          titleHref && titleHref !== "#"
-            ? `<a href="${titleHref}" target="_blank" rel="noopener">${project.name}</a>`
-            : project.name
-        }</h3>
-        <p>${project.description}</p>
-        <div class="project-links">
-          ${
-            project.website !== "#"
-              ? `<a href="${project.website}" target="_blank" rel="noopener">Open site</a>`
-              : ""
-          }
-          ${
-            project.github !== "#"
-              ? `<a href="${project.github}" target="_blank" rel="noopener">GitHub</a>`
-              : ""
-          }
+        <div class="project-heading">
+          <h3>${
+            titleHref && titleHref !== "#"
+              ? `<a href="${titleHref}" target="_blank" rel="noopener">${project.name}</a>`
+              : project.name
+          }</h3>
+          ${projectLinks(project.github)}
         </div>
+        <p>${project.description}</p>
       `;
       container.appendChild(card);
     });
@@ -425,9 +416,14 @@ document.addEventListener("DOMContentLoaded", function () {
       .filter((url) => url && url !== "#")
       .map(
         (url) =>
-          `<a href="${url}" target="_blank" rel="noopener">GitHub</a>`
+          `<a href="${url}" target="_blank" rel="noopener" aria-label="GitHub"><img src="images/github.svg?v=muted" alt=""></a>`
       )
       .join("");
+  }
+
+  function projectLinks(github) {
+    const links = githubLinks(github);
+    return links ? `<div class="project-links">${links}</div>` : "";
   }
 
   let showAllContributions = false;
@@ -450,20 +446,15 @@ document.addEventListener("DOMContentLoaded", function () {
         contribution.website !== "#" ? contribution.website : github;
       card.innerHTML = `
         <span class="project-kicker">${contribution.type}</span>
-        <h3>${
-          titleHref && titleHref !== "#"
-            ? `<a href="${titleHref}" target="_blank" rel="noopener">${contribution.name}</a>`
-            : contribution.name
-        }</h3>
-        <p>${contribution.description}</p>
-        <div class="project-links">
-          ${
-            contribution.website !== "#"
-              ? `<a href="${contribution.website}" target="_blank" rel="noopener">Open site</a>`
-              : ""
-          }
-          ${githubLinks(contribution.github)}
+        <div class="project-heading">
+          <h3>${
+            titleHref && titleHref !== "#"
+              ? `<a href="${titleHref}" target="_blank" rel="noopener">${contribution.name}</a>`
+              : contribution.name
+          }</h3>
+          ${projectLinks(contribution.github)}
         </div>
+        <p>${contribution.description}</p>
       `;
       container.appendChild(card);
     });
