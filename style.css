@@ -273,7 +273,7 @@ img {
 }
 
 .project-card:hover {
-  border-top-color: var(--accent);
+  border-top-color: var(--muted);
 }
 
 .project-kicker {
@@ -302,10 +302,6 @@ img {
 
 .contribution-card {
   padding-top: 1rem;
-}
-
-.contribution-card:hover {
-  border-top-color: var(--line);
 }
 
 .contribution-card h3 {
