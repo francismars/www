@@ -251,8 +251,8 @@ img {
 .about-copy {
   max-width: 54rem;
   color: var(--muted);
-  font-size: 1.12rem;
-  line-height: 1.7;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 .about-copy strong {
